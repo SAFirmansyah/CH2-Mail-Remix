@@ -13,7 +13,7 @@ struct MailRow: View {
     
     var body: some View {
         HStack (spacing: 12) {
-            if mailz.isRead == false{
+            if mailz.isRead == false {
                 Circle()
                     .foregroundStyle(Color.blue)
                     .frame(width: 8)
