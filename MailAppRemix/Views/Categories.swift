@@ -1,58 +1,51 @@
-//
-//  Categories.swift
-//  MailAppRemix
-//
-//  Created by Utari Dyani Laksmi on 05/04/26.
-//
-
 import SwiftUI
 
+// 1. Define the enum
+enum TimeCategory: String, CaseIterable {
+    case today = "Today"
+    case tomorrow = "Tomorrow"
+    case twoDays = "2 Days"
+    case threeDays = "3 Days"
+    case fourDays = "4 Days"
+    case fiveDays = "5 Days"
+}
+
 struct Categories: View {
-    
-    @State private var selectedIndex: Int = 0
-    let categories = [
-        ("Today"),
-        ("Tomorrow"),
-        ("2 Days"),
-        ("3 Days"),
-        ("4 Days"),
-        ("5 Days")
-    ]
-    
+    // 2. Track the selected enum instead of an Int
+    @Binding var selectedCategory: TimeCategory    
     var body: some View {
-        ScrollView(.horizontal) {
+        // Tip: Hiding the scroll indicator usually looks cleaner for category pills
+        ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 10) {
-                ForEach(categories.indices, id: \.self) { index in
+                // 3. Loop through all cases of the enum
+                ForEach(TimeCategory.allCases, id: \.self) { category in
                     Button {
-                        selectedIndex = index
+                        selectedCategory = category
                     } label : {
                         HStack(spacing: 6) {
-                            Text(categories[index])
-                            
+                            Text(category.rawValue) // Access the string value
                         }
                         .fontWeight(
-                            selectedIndex == index ? .semibold : .thin
+                            selectedCategory == category ? .semibold : .thin
                         )
                         .padding(.horizontal,
-                                 selectedIndex == index ? 40 : 18)
+                                 selectedCategory == category ? 40 : 18)
                         .padding(.vertical, 12)
                         .background(
-                            selectedIndex == index ? .black : .gray.opacity(0.2)
-                            
+                            selectedCategory == category ? .black : .gray.opacity(0.2)
                         )
                         .foregroundColor(
-                            selectedIndex == index ?  .white  : .black.opacity(0.5)
+                            selectedCategory == category ? .white : .black.opacity(0.5)
                         )
                         .clipShape(Capsule())
                     }
                 }
             }
+            .padding(.horizontal)
         }
-        .padding(.horizontal)
     }
 }
 
-
-#Preview {
-    Categories()
-}
+//#Preview {
+//    Categories()
+//}

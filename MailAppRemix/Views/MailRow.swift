@@ -9,7 +9,7 @@ import SwiftUI
 
 struct MailRow: View {
     
-    @Binding var mailz: Mail
+    var mailz: Mail
     
     var body: some View {
         HStack (spacing: 12) {
@@ -33,12 +33,16 @@ struct MailRow: View {
                 HStack {
                     Text(mailz.sender)
                         .fontWeight(.semibold)
+                        .lineLimit(1)
+                    Text(mailz.timeToReply)
+                        .font(.caption)
+                        .foregroundColor(.gray)
                     
                     Spacer()
                     
                     HStack
                     {
-                        Text("15/04/26")
+                        Text(mailz.recieveDateFormatted)
                         Image(systemName: "chevron.right.circle")
                     }
                     .foregroundColor(.gray)
@@ -68,8 +72,8 @@ struct MailRow: View {
 
 #Preview {
     MailRow(
-        mailz : .constant(
-            Mail(sender: "SPPG", subject: "Motor Trail Listrik", date: Date(), recipient: "PN", initial: "SP", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc: "", isRead: false)
-    )
+        mailz :
+            Mail(sender: "SPPG", initial: "SP", subject: "Motor Trail Listrik", receiveDate: Date(), replyDate: Date(), recipient: "PN", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc: "", isRead: false)
+    
         )
 }
