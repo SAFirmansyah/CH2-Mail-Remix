@@ -11,7 +11,7 @@ import SwiftData
 struct FirstScreenView: View {
     
     @State private var mails: [Mail] = [
-        Mail(sender: "Hilman Fauzi", subject: "Tanda tangan Surat",date: Date(), recipient: "Alfonso Stanlin", initial: "HF", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc:"", isRead: false),
+        Mail(sender: "Hilman Fauzi", subject: "Tanda tangan Surat",date: Date(), recipient: "Alfonso Stanlin", initial: "HF", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc:"", isRead: true),
         Mail(sender: "Salsabila Aurellia", subject: "Revisi TA",date: Date(), recipient: "Satria Adi", initial: "SA", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc: "", isRead: false),
         Mail(sender: "Hilman Fauzi", subject: "Revisi Proposal Innnovillage", date: Date(), recipient: "Alfonso Stanlin", initial: "HF", content:"🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc: "", isRead: false)
     ]
@@ -45,19 +45,23 @@ struct FirstScreenView: View {
                 ScrollView {
                     LazyVStack(spacing: 0) {
                         Section {
-                            ForEach($mails, id: \.id) { maile in
-                                MailRow(mailz: maile)
-                                    .padding(.vertical, 8)
+                            ForEach($mails, id: \.id) { $maile in
+                                NavigationLink {
+                                    MailDetail(mailz: $maile)
+                                } label: { MailRow(mailz: $maile)
+                                        .padding(.vertical, 8)
+                                        .foregroundColor(Color.black)
+                                }
                             }
                             
-                        } header: {
-                            Text("Older Messages")
-                                .font(.subheadline)
-                                .foregroundColor(.secondary)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(.horizontal)
-                                .padding(.top, 8)
-                        }
+                        } //header: {
+//                            Text("Older Messages")
+//                                .font(.subheadline)
+//                                .foregroundColor(.secondary)
+//                                .frame(maxWidth: .infinity, alignment: .leading)
+//                                .padding(.horizontal)
+//                                .padding(.top, 8)
+//                        }
                     }
                 }
                 

@@ -17,11 +17,15 @@ struct MailRow: View {
                 Circle()
                     .foregroundStyle(Color.blue)
                     .frame(width: 8)
+            } else {
+                Circle()
+                    .foregroundStyle(Color.clear)
+                    .frame(width: 8)
             }
             
             RoundedRectangle(cornerRadius: 15)
                 .fill(Color.gray.opacity(0.3))
-                .frame(width: 50, height: 50)
+                .frame(width: 60, height: 60)
                 .overlay(
                     Text(mailz.initial)
                         .foregroundColor(.white)
@@ -70,6 +74,6 @@ struct MailRow: View {
     MailRow(
         mailz : .constant(
             Mail(sender: "SPPG", subject: "Motor Trail Listrik", date: Date(), recipient: "PN", initial: "SP", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc: "", isRead: false)
-    )
         )
+    )
 }
