@@ -11,10 +11,8 @@ enum TimeCategory: String, CaseIterable {
 }
 
 struct Categories: View {
-    // 2. Track the selected enum instead of an Int
     @Binding var selectedCategory: TimeCategory    
     var body: some View {
-        // Tip: Hiding the scroll indicator usually looks cleaner for category pills
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 10) {
                 // 3. Loop through all cases of the enum
@@ -23,7 +21,7 @@ struct Categories: View {
                         selectedCategory = category
                     } label : {
                         HStack(spacing: 6) {
-                            Text(category.rawValue) // Access the string value
+                            Text(category.rawValue)
                         }
                         .fontWeight(
                             selectedCategory == category ? .semibold : .thin

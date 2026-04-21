@@ -47,6 +47,7 @@ struct MailRow: View {
                     HStack
                     {
                         Text(mailz.recieveDateFormatted)
+                            .lineLimit(1)
                         Image(systemName: "chevron.right.circle")
                     }
                     .foregroundColor(.gray)
@@ -77,7 +78,7 @@ struct MailRow: View {
 #Preview {
     MailRow(
         mailz :
-            Mail(sender: "SPPG", initial: "SP", subject: "Motor Trail Listrik", receiveDate: Date(), replyDate: Date(), recipient: "PN", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc: "", isRead: false)
+            Mail(sender: "SPPG", subject: "Motor Trail Listrik", receiveDate: Date(), replyDate: Date(), recipient: "PN", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc: "", isRead: false)
     
 
         )

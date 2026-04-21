@@ -9,82 +9,85 @@ import SwiftUI
 import SwiftData
 
 struct WriteMsg: View {
+    @Environment(\.dismiss) var dismiss
     
-    @Binding var mailw: Mail
+    @Binding var sentMail: [Mail]
+    
+    @State private var mailw = Mail(
+        sender: "", subject: "", receiveDate: Date(), replyDate: Date(),
+            recipient: "", content: "", ccbc: "", isRead: false
+        )
     
     var body: some View {
-        NavigationView {
-            GeometryReader { proxy in
-                Form {
-                    TextField("To: ", text: .constant(mailw.recipient))
-                    TextField("Cc/Bcc: ", text: .constant(mailw.ccbc))
-                    TextField("Subject:", text: .constant(mailw.subject))
-                    DatePicker(selection: .constant(mailw.replyDate)) {
-                        Text("Reply by")
-                    }
-                    TextField("Content: ", text: .constant(mailw.content), axis: .vertical)
-                        .frame(height: max(proxy.size.height / 2, 300), alignment: .topLeading)
-                        .cornerRadius(10)
+        Form {
+            Section (){
+                TextField("To: ", text: $mailw.recipient)
+                TextField("Cc/Bcc: ", text: $mailw.ccbc)
+                TextField("Subject:", text: $mailw.subject)
+                DatePicker(selection: $mailw.replyDate, displayedComponents: [.date]) {
+                    Text("Reply by")
                 }
             }
-            .frame(maxHeight: .infinity, alignment: .top)
-            .navigationTitle("New Message")
-            .toolbar {
-                // bottom toolbar
-                ToolbarItem(placement: .bottomBar) {
-                    Button {
-                    } label: {
-                        Image(systemName: "textformat")
-                    }
-                }
-                ToolbarItem(placement: .bottomBar) {
-                    Button {
-                    } label: {
-                        Image(systemName: "paperclip")
-                    }
-                }
-                ToolbarItem(placement: .bottomBar) {
-                    Button {
-                    } label: {
-                        Image(systemName: "arrow.up.document")
-                    }
-                }
-                ToolbarItem(placement: .bottomBar) {
-                    Button {
-                    } label: {
-                        Image(systemName: "photo.badge.plus")
-                    }
-                }
-                ToolbarSpacer(.fixed, placement: .bottomBar)
-                ToolbarItem(placement: .bottomBar) {
-                    Button {
-                    } label: {
-                        Image(systemName: "paperplane")
-                    }
-                }
-                ToolbarItem(placement: .bottomBar) {
-                    Button {
-                    } label: {
-                        Image(systemName: "calendar")
-                    }
-                }
+            Section(header: Text("Content")){
+                TextEditor(text: $mailw.content)
+                    .frame(height: 300, alignment: .topLeading)
+                    .cornerRadius(10)
             }
         }
+        
+        .frame(maxHeight: .infinity, alignment: .top)
+        .navigationTitle("New Message")
+        .toolbar {
+            // to separate the buttons, use toolbar spacer
+            ToolbarItem(placement: .topBarTrailing) {
+                Button{
+                    //TBD
+                } label:{
+                    Image(systemName: "paperplane")
+                }
+            }
+            
+            // bottom toolbar
+            ToolbarItem(placement: .bottomBar) {
+                Button {
+                } label: {
+                    Image(systemName: "textformat")
+                }
+            }
+            ToolbarItem(placement: .bottomBar) {
+                Button {
+                } label: {
+                    Image(systemName: "paperclip")
+                }
+            }
+            ToolbarItem(placement: .bottomBar) {
+                Button {
+                } label: {
+                    Image(systemName: "arrow.up.document")
+                }
+            }
+            ToolbarItem(placement: .bottomBar) {
+                Button {
+                } label: {
+                    Image(systemName: "photo.badge.plus")
+                }
+            }        }
+        
     }
 }
 
-#Preview {
-    WriteMsg(
-        mailw: .constant(
-            Mail(
-                sender: "",
-                initial: "HF", subject: "Tanda tangan Surat",
-                receiveDate: Date(), replyDate: Date(),
-                recipient: "Hilman Fauzi",
-                content: "Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.",
-                ccbc: "",
-                isRead: false
-            )
-        )
-    )
-}
+//#Preview {
+//    WriteMsg(
+//        mailw: (
+//            Mail(
+//                sender: "",
+//                subject: "Tanda tangan Surat",
+//                receiveDate: Date(), replyDate: Date(),
+//                recipient: "Hilman Fauzi",
+//                content: "Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.",
+//                ccbc: "",
+//                isRead: false
+//            )
+//        )
+//    )
+//}
