@@ -50,7 +50,10 @@ struct SentRow: View {
                 
         }
         .padding(.horizontal)
-        
+        Divider()
+            .frame(width: 300)
+            .frame(maxWidth: .infinity, alignment: .trailing)
+            .padding(.trailing, 15)
     }
 }
 

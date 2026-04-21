@@ -13,7 +13,7 @@ struct FirstScreenView: View {
 
     private var mails: [Mail] = [
         Mail(sender: "Hilman Fauzi", subject: "Tanda tangan Surat",receiveDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 19).date ?? Date(), replyDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 21).date ?? Date(), recipient: "Alfonso Stanlin", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc:"", isRead: false),
-        Mail(sender: "Salsabila Aurellia", subject: "Revisi TA",receiveDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 20, hour: 21, minute: 11).date ?? Date(), replyDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 24, hour: 21, minute: 11).date ?? Date(), recipient: "Alfonso Stanlin", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc:"", isRead: false),
+        Mail(sender: "Salsabila Aurellia", subject: "Revisi TA",receiveDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 20, hour: 21, minute: 11).date ?? Date(), replyDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 21, hour: 21, minute: 11).date ?? Date(), recipient: "Alfonso Stanlin", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc:"", isRead: false),
     ]
     
     //storage
@@ -51,9 +51,9 @@ struct FirstScreenView: View {
             .toolbar {
                 // top toolbar
                 ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                    } label: {
+                    NavigationLink (destination: SentMsg(sentMail: $sentMail)) {
                         Image(systemName: "sidebar.left")
+
                     }
                 }
                 

@@ -32,7 +32,7 @@ struct SentMsg: View {
                 }
             }
             .frame(maxHeight: .infinity, alignment: .top)
-            .navigationTitle("Inbox")
+            .navigationTitle("Sent")
             .toolbar {
                 // top toolbar
                 ToolbarItem(placement: .topBarLeading) {

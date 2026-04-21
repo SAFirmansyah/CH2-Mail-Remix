@@ -37,11 +37,12 @@ struct WriteMsg: View {
         
         .frame(maxHeight: .infinity, alignment: .top)
         .navigationTitle("New Message")
-        .toolbar {
+        .toolbar(content: {
             // to separate the buttons, use toolbar spacer
             ToolbarItem(placement: .topBarTrailing) {
                 Button{
-                    //TBD
+                    sentMail.append(mailw)
+                    dismiss()
                 } label:{
                     Image(systemName: "paperplane")
                 }
@@ -71,23 +72,23 @@ struct WriteMsg: View {
                 } label: {
                     Image(systemName: "photo.badge.plus")
                 }
-            }        }
-        
+            }
+        })
     }
 }
 
-//#Preview {
-//    WriteMsg(
-//        mailw: (
-//            Mail(
-//                sender: "",
-//                subject: "Tanda tangan Surat",
-//                receiveDate: Date(), replyDate: Date(),
-//                recipient: "Hilman Fauzi",
-//                content: "Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.",
-//                ccbc: "",
-//                isRead: false
-//            )
-//        )
-//    )
-//}
+#Preview {
+    WriteMsg(
+        sentMail: .constant([
+            Mail(
+                sender: "",
+                subject: "Tanda tangan Surat",
+                receiveDate: Date(), replyDate: Date(),
+                recipient: "Hilman Fauzi",
+                content: "Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.",
+                ccbc: "",
+                isRead: false
+            )
+        ])
+    )
+}
