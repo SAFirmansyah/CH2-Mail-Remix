@@ -35,12 +35,12 @@ struct SentMsg: View {
             .navigationTitle("Sent")
             .toolbar {
                 // top toolbar
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                    } label: {
-                        Image(systemName: "sidebar.left")
-                    }
-                }
+//                ToolbarItem(placement: .topBarLeading) {
+//                    Button {
+//                    } label: {
+//                        Image(systemName: "sidebar.left")
+//                    }
+//                }
                 
                 // to separate the buttons, use toolbar spacer
                 ToolbarItem(placement: .topBarTrailing) {

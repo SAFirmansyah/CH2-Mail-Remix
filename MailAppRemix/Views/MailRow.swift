@@ -12,67 +12,70 @@ struct MailRow: View {
     var mailz: Mail
     
     var body: some View {
-        HStack (spacing: 12) {
-            if mailz.isRead == false {
-                Circle()
-                    .foregroundStyle(Color.blue)
-                    .frame(width: 8)
-            } else {
-                Circle()
-                    .foregroundStyle(Color.clear)
-                    .frame(width: 8)
-            }
-            
-            RoundedRectangle(cornerRadius: 15)
-                .fill(Color.gray.opacity(0.3))
-                .frame(width: 60, height: 60)
-                .overlay(
-                    Text(mailz.initial)
-                        .foregroundColor(.white)
-                        .font(.subheadline)
-                )
-            
-            VStack (alignment: .leading) {
+        VStack(spacing: 8) {
+            HStack (spacing: 12) {
+                if mailz.isRead == false {
+                    Circle()
+                        .foregroundStyle(Color.blue)
+                        .frame(width: 8)
+                } else {
+                    Circle()
+                        .foregroundStyle(Color.clear)
+                        .frame(width: 8)
+                }
                 
-                HStack {
-                    Text(mailz.sender)
-                        .fontWeight(.semibold)
+                RoundedRectangle(cornerRadius: 15)
+                    .fill(Color.gray.opacity(0.3))
+                    .frame(width: 60, height: 60)
+                    .overlay(
+                        Text(mailz.initial)
+                            .foregroundColor(.white)
+                            .font(.subheadline)
+                    )
+                
+                VStack (alignment: .leading) {
+                    
+                    HStack {
+                        Text(mailz.sender)
+                            .fontWeight(.semibold)
+                            .lineLimit(1)
+                        Text(mailz.timeToReply)
+                            .font(.caption)
+                            .foregroundColor(.gray)
+                        
+                        Spacer()
+                        
+                        HStack
+                        {
+                            Text(mailz.recieveDateFormatted)
+                                .lineLimit(1)
+                            Image(systemName: "chevron.right.circle")
+                        }
+                        .foregroundColor(.gray)
+                        .font(.caption)
+                    }
+                    
+                    
+                    Text(mailz.subject)
                         .lineLimit(1)
-                    Text(mailz.timeToReply)
+                        .font(.subheadline)
+                        .foregroundColor(.black)
+                        .fontWeight(.medium)
+                    
+                    Text (mailz.content)
+                        .lineLimit(2)
                         .font(.caption)
                         .foregroundColor(.gray)
-                    
-                    Spacer()
-                    
-                    HStack
-                    {
-                        Text(mailz.recieveDateFormatted)
-                            .lineLimit(1)
-                        Image(systemName: "chevron.right.circle")
-                    }
-                    .foregroundColor(.gray)
-                    .font(.caption)
+                        .fontWeight(.light)
                 }
-
-                
-                Text(mailz.subject)
-                    .lineLimit(1)
-                    .font(.subheadline)
-                    .foregroundColor(.black)
-                    .fontWeight(.medium)
-                
-                Text (mailz.content)
-                    .lineLimit(2)
-                    .font(.caption)
-                    .foregroundColor(.gray)
-                    .fontWeight(.light)
             }
+            .padding(.horizontal)
+            
+            Divider()
+                .frame(width: 280)
+                .frame(maxWidth: .infinity, alignment: .trailing)
+                .padding(.trailing, 15)
         }
-        .padding(.horizontal)
-        Divider()
-            .frame(width: 280)
-            .frame(maxWidth: .infinity, alignment: .trailing)
-            .padding(.trailing, 15)
     }
 }
 
