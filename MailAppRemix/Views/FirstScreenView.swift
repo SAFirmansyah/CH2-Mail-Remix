@@ -10,23 +10,25 @@ import SwiftData
 
 struct FirstScreenView: View {
     
-    @State private var mails: [Mail] = [
-        Mail(sender: "Hilman Fauzi", subject: "Tanda tangan Surat",date: Date(), recipient: "Alfonso Stanlin", initial: "HF", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc:"", isRead: true),
-        Mail(sender: "Salsabila Aurellia", subject: "Revisi TA",date: Date(), recipient: "Satria Adi", initial: "SA", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc: "", isRead: false),
-        Mail(sender: "Hilman Fauzi", subject: "Revisi Proposal Innnovillage", date: Date(), recipient: "Alfonso Stanlin", initial: "HF", content:"🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc: "", isRead: false)
+
+    private var mails: [Mail] = [
+        Mail(sender: "Hilman Fauzi", initial: "HF", subject: "Tanda tangan Surat",receiveDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 19, hour: 13).date ?? Date(), replyDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 21, hour: 13).date ?? Date(), recipient: "Alfonso Stanlin", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc:"", isRead: false),
+        Mail(sender: "Salsabila Aurellia", initial: "SA", subject: "Revisi TA",receiveDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 19, hour: 21, minute: 11).date ?? Date(), replyDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 20, hour: 21, minute: 11).date ?? Date(), recipient: "Alfonso Stanlin", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc:"", isRead: false),
     ]
     @State private var draftMail = Mail(
         sender: "",
-        subject: "",
-        date: Date(),
-        recipient: "",
         initial: "",
+        subject: "",
+        receiveDate: Date(),
+        replyDate: Date(),
+        recipient: "",
         content: "",
         ccbc: "",
         isRead: false
     )
     
     //storage
+    @State private var selectedCategory: TimeCategory = .today
     
     var body: some View {
         NavigationStack {
@@ -38,20 +40,19 @@ struct FirstScreenView: View {
                 
                 
                 // scroll view for categories
-                Categories()
+                Categories(selectedCategory: $selectedCategory)
                 
                 
                 // list of mails
                 ScrollView {
                     LazyVStack(spacing: 0) {
                         Section {
-                            ForEach($mails, id: \.id) { $maile in
-                                NavigationLink {
-                                    MailDetail(mailz: $maile)
-                                } label: { MailRow(mailz: $maile)
-                                        .padding(.vertical, 8)
-                                        .foregroundColor(Color.black)
-                                }
+
+
+
+                            ForEach(mails.filter{$0.category == selectedCategory}, id: \.id) { maile in
+                                MailRow(mailz: maile)
+                                    .padding(.vertical, 8)
                             }
                             
                         } //header: {
@@ -64,9 +65,6 @@ struct FirstScreenView: View {
 //                        }
                     }
                 }
-                
-                
-                
             }
             .frame(maxHeight: .infinity, alignment: .top)
             .navigationTitle("Inbox")
