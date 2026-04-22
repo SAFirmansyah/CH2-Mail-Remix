@@ -23,9 +23,15 @@ struct SentMsg: View {
                 ScrollView {
                     LazyVStack(spacing: 0) {
                         Section {
-                            ForEach(sentMail, id: \.id) { mailS in
-                                SentRow(mailS: mailS)
-                                    .padding(.vertical, 8)
+                            ForEach($sentMail, id: \.id) { $mailS in
+                                NavigationLink {
+                                    SentDetail(mailS: $mailS)
+                                } label: {
+                                    SentRow(mailS: mailS)
+                                        .padding(.vertical, 8)
+                                        .foregroundColor(.black)
+                                }
+                                .buttonStyle(.plain)
                             }
                         }
                     }
@@ -35,14 +41,7 @@ struct SentMsg: View {
             .navigationTitle("Sent")
             .toolbar {
                 // top toolbar
-//                ToolbarItem(placement: .topBarLeading) {
-//                    Button {
-//                    } label: {
-//                        Image(systemName: "sidebar.left")
-//                    }
-//                }
-                
-                // to separate the buttons, use toolbar spacer
+
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Select") {
                         //TBD

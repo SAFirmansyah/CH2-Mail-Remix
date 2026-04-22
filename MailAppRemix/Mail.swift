@@ -46,6 +46,14 @@ struct Mail{
         // Calculate the difference between now and the replyDate
         return formatter.string(from: Date.now, to: replyDate) ?? ""
     }
+    // Formatted reply date request to String
+    var replyDateFormatted: String {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .short
+        formatter.timeStyle = .short
+        formatter.doesRelativeDateFormatting = true
+        return formatter.string(from: replyDate)
+    }
     
     var category: TimeCategory {
         let calendar = Calendar.current

@@ -10,11 +10,68 @@ import SwiftUI
 struct MailDetail: View {
     @Binding var mailz: Mail
     
+    var replyColor: Color {
+        let difference = mailz.replyDate.timeIntervalSince(.now)
+        
+        return difference.isLess(than: 3600) ? .red : .black
+    }
+    
+    var replyWeight: Font.Weight {
+        let weightDiff = mailz.replyDate.timeIntervalSince(.now)
+        
+        return weightDiff.isLess(than: 3600) ? .bold: .regular
+    }
+    
     var body: some View {
-        Text("Your Mail has been read")
-            .onAppear {
-                mailz.isRead = true
+        VStack (alignment: .leading) {
+            HStack (alignment: .top) {
+                Circle()
+                    .fill(Color.gray.opacity(0.3))
+                    .frame(width: 50, height: 50)
+                    .overlay(
+                        Text(mailz.initial)
+                            .foregroundColor(.white)
+                            .fontWeight(.bold)
+                            .font(.subheadline)
+                    )
+                VStack (alignment: .leading){
+                    Text(mailz.sender)
+                        .fontWeight(.semibold)
+                        .lineLimit(1)
+                        .padding(.bottom, 5)
+                    Text(mailz.timeToReply)
+                        .fontWeight(replyWeight)
+                        .foregroundColor(replyColor)
+                }
+                
+                Spacer()
+                
+                Text(mailz.recieveDateFormatted)
+                    .lineLimit(1)
+                
+                    .foregroundColor(.gray)
+                    .font(.caption)
             }
+            .padding(.horizontal, 20)
+            Divider()
+                .frame(width: 370)
+                .padding(.bottom, 15)
+                .padding (.leading, 15)
+            
+            Text(mailz.subject)
+                .font (.title2)
+                .fontWeight(.semibold)
+                .padding(.horizontal,20)
+                .padding(.bottom, 10)
+            
+            Text(mailz.content)
+                .onAppear {
+                    mailz.isRead = true
+                }
+                .padding(.horizontal,20)
+            Spacer()
+        }
+        .padding(.top, 20)
     }
 }
 

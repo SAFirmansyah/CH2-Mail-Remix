@@ -31,6 +31,7 @@ struct MailRow: View {
                         Text(mailz.initial)
                             .foregroundColor(.white)
                             .font(.subheadline)
+                            .fontWeight(.bold)
                     )
                 
                 VStack (alignment: .leading) {
