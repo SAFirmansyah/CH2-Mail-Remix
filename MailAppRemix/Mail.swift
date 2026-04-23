@@ -44,7 +44,8 @@ struct Mail{
         formatter.unitsStyle = .abbreviated
         
         // Calculate the difference between now and the replyDate
-        return formatter.string(from: Date.now, to: replyDate) ?? ""
+        let result = formatter.string(from: Date.now, to: replyDate) ?? ""
+        return result.hasPrefix("-") ? String(result.dropFirst()) : result
     }
     // Formatted reply date request to String
     var replyDateFormatted: String {
@@ -68,8 +69,10 @@ struct Mail{
         
         // 3. Map the number of days to your enum
         switch dayDifference {
-        case ..<1:
-            // 0 or negative means it's due today (or it's already overdue)
+        case ..<0:
+            // negative means it's already overdue)
+            return .overdue
+        case 0:
             return .today
         case 1:
             return .tomorrow

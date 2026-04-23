@@ -11,12 +11,33 @@ import SwiftData
 struct WriteMsg: View {
     @Environment(\.dismiss) var dismiss
     
-    @Binding var sentMail: [Mail]
+    var editingIndex: Int?
     
+    @Binding var sentMail: [Mail]
+    @Binding var draftMail: [Mail]
+    
+    @State var isSent: Bool = false
     @State private var mailw = Mail(
         sender: "", subject: "", receiveDate: Date(), replyDate: Date(),
             recipient: "", content: "", ccbc: "", isRead: false
         )
+    
+    // Custom init to handle both "New" and "Edit Draft"
+        init(sentMail: Binding<[Mail]>, draftMail: Binding<[Mail]>, editingDraft: Mail? = nil, index: Int? = nil) {
+            self._sentMail = sentMail
+            self._draftMail = draftMail
+            self.editingIndex = index
+            
+            // If a draft is passed, use it. Otherwise, create a blank one.
+            if let draft = editingDraft {
+                _mailw = State(initialValue: draft)
+            } else {
+                _mailw = State(initialValue: Mail(
+                    sender: "", subject: "", receiveDate: Date(), replyDate: Date(),
+                    recipient: "", content: "", ccbc: "", isRead: false
+                ))
+            }
+        }
     
     var body: some View {
         Form {
@@ -36,11 +57,18 @@ struct WriteMsg: View {
         }
         
         .frame(maxHeight: .infinity, alignment: .top)
-        .navigationTitle("New Message")
+        .navigationTitle(editingIndex == nil ? "New Message" : "Edit Draft")
+        .onDisappear{
+            saveOrUpdateDraft()
+        }
         .toolbar(content: {
             // to separate the buttons, use toolbar spacer
             ToolbarItem(placement: .topBarTrailing) {
                 Button{
+                    isSent = true
+                    if let index = editingIndex {
+                        draftMail.remove(at: index)
+                    }
                     sentMail.append(mailw)
                     dismiss()
                 } label:{
@@ -75,11 +103,36 @@ struct WriteMsg: View {
             }
         })
     }
+    
+    func saveOrUpdateDraft() {
+        guard !isSent else { return }
+        
+        let isNotEmpty = !mailw.recipient.isEmpty || !mailw.subject.isEmpty || mailw.content != ""
+        
+        if isNotEmpty {
+            if let index = editingIndex {
+                draftMail[index] = mailw
+            } else {
+                draftMail.append(mailw)
+            }
+        }
+    }
 }
 
 #Preview {
     WriteMsg(
         sentMail: .constant([
+            Mail(
+                sender: "",
+                subject: "Tanda tangan Surat",
+                receiveDate: Date(), replyDate: Date(),
+                recipient: "Hilman Fauzi",
+                content: "Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.",
+                ccbc: "",
+                isRead: false
+            )
+        ]),
+        draftMail: .constant([
             Mail(
                 sender: "",
                 subject: "Tanda tangan Surat",

@@ -9,6 +9,7 @@ import SwiftUI
 
 struct SentMsg: View {
     @Binding var sentMail: [Mail]
+    @Binding var draftMail: [Mail]
     
     var body: some View {
         NavigationStack {
@@ -62,7 +63,7 @@ struct SentMsg: View {
                 ToolbarSpacer(.flexible, placement: .bottomBar)
                 ToolbarItem(placement: .bottomBar) {
                     NavigationLink{
-                        WriteMsg(sentMail: $sentMail)
+                        WriteMsg(sentMail: $sentMail, draftMail: $draftMail)
                     } label:{
                         Image(systemName:"square.and.pencil")
                     }
@@ -78,9 +79,10 @@ struct SentMsg: View {
 }
 private struct PreviewSentMsg: View {
     @State private var sentMail: [Mail] = []
+    @State private var draftMail: [Mail] = []
 
     var body: some View {
-        SentMsg(sentMail: $sentMail)
+        SentMsg(sentMail: $sentMail, draftMail: $draftMail)
     }
 }
 

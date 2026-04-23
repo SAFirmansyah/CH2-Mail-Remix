@@ -2,6 +2,7 @@ import SwiftUI
 
 // 1. Define the enum
 enum TimeCategory: String, CaseIterable {
+    case overdue = "Overdue"
     case today = "Today"
     case tomorrow = "Tomorrow"
     case twoDays = "2 Days"
@@ -44,6 +45,6 @@ struct Categories: View {
     }
 }
 
-//#Preview {
-//    Categories()
-//}
+#Preview {
+    Categories(selectedCategory: .constant(.today))
+}

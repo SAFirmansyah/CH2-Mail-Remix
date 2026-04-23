@@ -10,19 +10,17 @@ import SwiftUI
 struct MailDetail: View {
     @Binding var mailz: Mail
     
-    var replyColor: Color {
+    var body: some View {
         let difference = mailz.replyDate.timeIntervalSince(.now)
         
-        return difference.isLess(than: 3600) ? .red : .black
-    }
-    
-    var replyWeight: Font.Weight {
-        let weightDiff = mailz.replyDate.timeIntervalSince(.now)
+        var replyColor: Color {
+            return difference.isLess(than: 3600) ? .red : .black
+        }
         
-        return weightDiff.isLess(than: 3600) ? .bold: .regular
-    }
-    
-    var body: some View {
+        var replyWeight: Font.Weight {
+            return difference.isLess(than: 3600) ? .bold: .regular
+        }
+        
         VStack (alignment: .leading) {
             HStack (alignment: .top) {
                 Circle()
@@ -39,9 +37,15 @@ struct MailDetail: View {
                         .fontWeight(.semibold)
                         .lineLimit(1)
                         .padding(.bottom, 5)
-                    Text(mailz.timeToReply)
-                        .fontWeight(replyWeight)
-                        .foregroundColor(replyColor)
+                    if (difference > 0) {
+                        Text(mailz.timeToReply)
+                            .fontWeight(replyWeight)
+                            .foregroundColor(replyColor)
+                    } else {
+                        Text("Late by \(mailz.timeToReply)")
+                            .fontWeight(replyWeight)
+                            .foregroundColor(replyColor)
+                    }
                 }
                 
                 Spacer()
