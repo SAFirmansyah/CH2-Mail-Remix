@@ -38,8 +38,7 @@ Messages are grouped into priority buckets:
 * Tomorrow
 * 2 Days
 * 3 Days
-* 4 Days
-* 5 Days
+* Later (if it's more than 3 days)
 
 *This makes the app feel more like a priority assistant than a traditional inbox.*
 
@@ -66,7 +65,7 @@ The Sent screen displays messages created from the compose flow inside the activ
 
 * `FirstScreenView.swift`: Main inbox interface and navigation entry point.
 * `Mail.swift`: Core mail data model with computed helpers and category logic.
-* `Categories.swift`: Horizontal urgency filter UI.
+* `TimeCategories.swift`: Horizontal urgency filter UI.
 * `Sidebar.swift`: Slide-in modular mailbox navigation.
 * `WriteMsg.swift`: Compose message form.
 * `SentMsg.swift`: Sent mailbox screen.
