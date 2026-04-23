@@ -14,7 +14,7 @@ struct MailDetail: View {
         let difference = mailz.replyDate.timeIntervalSince(.now)
         
         var replyColor: Color {
-            return difference.isLess(than: 3600) ? .red : .black
+            return difference.isLess(than: 3600) ? .red : .secondary
         }
         
         var replyWeight: Font.Weight {

@@ -56,7 +56,7 @@ struct Mail{
         return formatter.string(from: replyDate)
     }
     
-    var category: TimeCategory {
+    var category: TimeCategories {
         let calendar = Calendar.current
         
         // 1. Strip the exact time to strictly compare calendar dates
@@ -80,11 +80,9 @@ struct Mail{
             return .twoDays
         case 3:
             return .threeDays
-        case 4:
-            return .fourDays
         default:
-            // 5 days or anything further in the future caps at fiveDays
-            return .fiveDays
+            // 3 days or anything further in the future caps at fiveDays
+            return .moreThanThreeDays
         }
     }
 }

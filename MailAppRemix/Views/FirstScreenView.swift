@@ -10,12 +10,17 @@ import SwiftUI
 struct FirstScreenView: View {
     
     @State private var mails: [Mail] = [
-        Mail(sender: "Hilman Fauzi", subject: "Tanda tangan Surat",receiveDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 19).date ?? Date(), replyDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 24, hour: 10).date ?? Date(), recipient: "Alfonso Stanlin", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc:"", isRead: false),
-        Mail(sender: "Salsabila Aurellia", subject: "Revisi TA",receiveDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 20, hour: 21, minute: 11).date ?? Date(), replyDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 21, hour: 21, minute: 11).date ?? Date(), recipient: "Alfonso Stanlin", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc:"", isRead: false),
+        Mail(sender: "Salsabila Aurellia", subject: "Revisi TA", receiveDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 20, hour: 21, minute: 11).date ?? Date(), replyDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 21, hour: 21, minute: 11).date ?? Date(), recipient: "Alfonso Stanlin", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc:"", isRead: false),
+        Mail(sender: "Hans Alexander", subject: "Here's my formula to complete the Unified Field Theory", receiveDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 20, hour: 21, minute: 11).date ?? Date(), replyDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 24, hour: 21, minute: 11).date ?? Date(), recipient: "Albert Einstein", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc:"", isRead: false),
+        Mail(sender: "Albert Einstein", subject: "Your formula has been approved",receiveDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 19).date ?? Date(), replyDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 25, hour: 10).date ?? Date(), recipient: "Hans Alexander", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc:"", isRead: false),
+        Mail(sender: "Max Planck", subject: "Your formula has been approved", receiveDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 19).date ?? Date(), replyDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 26, hour: 10).date ?? Date(), recipient: "Hans Alexander", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc:"", isRead: false),
+        Mail(sender: "Belvanatha Gargita", subject: "Tanda tangan Surat", receiveDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 19).date ?? Date(), replyDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 27, hour: 10).date ?? Date(), recipient: "Alfonso Stanlin", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc:"", isRead: false),
+        Mail(sender: "Satria Adi Firmansyah", subject: "Tanda tangan Surat", receiveDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 19).date ?? Date(), replyDate: DateComponents(calendar: .current, timeZone: TimeZone(secondsFromGMT: 28800), year: 2026, month: 4, day: 27, hour: 10).date ?? Date(), recipient: "Alfonso Stanlin", content: "🇯🇵Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city.", ccbc:"", isRead: false),
+        
     ]
     
     //storage
-    @State private var selectedCategory: TimeCategory = .today
+    @State private var selectedCategory: TimeCategories = .today
     @State var sentMail: [Mail] = []
     @State var draftMail: [Mail] = []
     @State private var isShowingSidebar: Bool = false
@@ -43,7 +48,6 @@ struct FirstScreenView: View {
                                         } label: {
                                             MailRow(mailz: maile)
                                                 .padding(.vertical, 8)
-                                                .foregroundColor(.black)
                                         }
                                         .buttonStyle(.plain)
                                     }
@@ -56,6 +60,7 @@ struct FirstScreenView: View {
                 .frame(maxHeight: .infinity, alignment: .top)
                 .navigationTitle("Inbox")
                 .toolbar {
+                    
                     // top toolbar
                     ToolbarItem(placement: .topBarLeading) {
                         Button {
@@ -70,13 +75,34 @@ struct FirstScreenView: View {
                     // to separate the buttons, use toolbar spacer
                     ToolbarItem(placement: .topBarTrailing) {
                         Button("Select") {
+                            
+                            
+                            
+                            
                             //TBD
+                            
+                            
+                            
+                            
+                            
+                            
+                            
                         }
                     }
                     ToolbarSpacer(.fixed, placement: .topBarTrailing)
                     ToolbarItem(placement: .topBarTrailing) {
                         Button {
+                            
+                            
+                            
+                            
                             //TBD
+                            
+                            
+                            
+                            
+                            
+                            
                         } label: {
                             Image(systemName: "person.circle")
                         }

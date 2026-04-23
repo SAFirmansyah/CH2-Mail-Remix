@@ -1,23 +1,24 @@
 import SwiftUI
 
-// 1. Define the enum
-enum TimeCategory: String, CaseIterable {
+
+enum TimeCategories: String, CaseIterable {
+    // 1. Define the enum
     case overdue = "Overdue"
+    
     case today = "Today"
     case tomorrow = "Tomorrow"
     case twoDays = "2 Days"
     case threeDays = "3 Days"
-    case fourDays = "4 Days"
-    case fiveDays = "5 Days"
+    case moreThanThreeDays = "Later"
 }
 
 struct Categories: View {
-    @Binding var selectedCategory: TimeCategory    
+    @Binding var selectedCategory: TimeCategories
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 10) {
                 // 3. Loop through all cases of the enum
-                ForEach(TimeCategory.allCases, id: \.self) { category in
+                ForEach(TimeCategories.allCases, id: \.self) { category in
                     Button {
                         selectedCategory = category
                     } label : {
@@ -31,10 +32,10 @@ struct Categories: View {
                                  selectedCategory == category ? 40 : 18)
                         .padding(.vertical, 12)
                         .background(
-                            selectedCategory == category ? .black : .gray.opacity(0.2)
+                            selectedCategory == category ? .secondary : .quinary
                         )
                         .foregroundColor(
-                            selectedCategory == category ? .white : .black.opacity(0.5)
+                            selectedCategory == category ? .primary : .secondary
                         )
                         .clipShape(Capsule())
                     }

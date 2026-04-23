@@ -29,7 +29,7 @@ struct MailRow: View {
                     .frame(width: 60, height: 60)
                     .overlay(
                         Text(mailz.initial)
-                            .foregroundColor(.white)
+                            
                             .font(.subheadline)
                             .fontWeight(.bold)
                     )
@@ -60,7 +60,6 @@ struct MailRow: View {
                     Text(mailz.subject)
                         .lineLimit(1)
                         .font(.subheadline)
-                        .foregroundColor(.black)
                         .fontWeight(.medium)
                     
                     Text (mailz.content)
