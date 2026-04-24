@@ -7,7 +7,21 @@
 
 import SwiftUI
 
-struct Mail{
+extension Date {
+    var hour: Int {
+        Calendar.current.component(.hour, from: self)
+    }
+    
+    var minute: Int {
+        Calendar.current.component(.minute, from: self)
+    }
+    
+    var totalMinutesSinceMidnight: Int {
+            return (self.hour * 60) + self.minute
+        }
+}
+
+struct Mail: Identifiable, Equatable{
     var id = UUID()
     //char
     var sender: String

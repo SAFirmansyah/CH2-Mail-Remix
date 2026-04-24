@@ -45,7 +45,7 @@ struct WriteMsg: View {
                 TextField("To: ", text: $mailw.recipient)
                 TextField("Cc/Bcc: ", text: $mailw.ccbc)
                 TextField("Subject:", text: $mailw.subject)
-                DatePicker(selection: $mailw.replyDate, displayedComponents: [.date]) {
+                DatePicker(selection: $mailw.replyDate) {
                     Text("Reply by")
                 }
             }
