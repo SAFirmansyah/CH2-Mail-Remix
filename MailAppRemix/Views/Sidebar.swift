@@ -8,15 +8,20 @@
 import SwiftUI
 
 struct ModularSidebarView: View {
-    let menuItems = [
-        ("Inbox", "tray.fill", 2),
-        ("Flagged", "flag.fill", 0),
-        ("VIP", "star.fill", 0),
-        ("Sent", "paperplane.fill", 0),
-        ("Scheduled", "clock.fill", 0),
-        ("Drafts", "doc.text.fill", 2),
-        ("Trash", "trash.fill", 0)
-    ]
+    var unreadCount: Int
+    var draftCount: Int
+    
+    var menuItems: [(String, String, Int)] {
+        [
+            ("Inbox", "tray.fill", unreadCount),
+            ("Flagged", "flag.fill", 0),
+            ("VIP", "star.fill", 0),
+            ("Sent", "paperplane.fill", 0),
+            ("Scheduled", "clock.fill", 0),
+            ("Drafts", "doc.text.fill", draftCount),
+            ("Trash", "trash.fill", 0)
+        ]
+    }
     
     @Binding var isVisible: Bool
     @Binding var sentMail: [Mail]

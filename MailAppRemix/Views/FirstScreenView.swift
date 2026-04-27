@@ -25,7 +25,16 @@ struct FirstScreenView: View {
     @State var draftMail: [Mail] = []
     @State private var isShowingSidebar: Bool = false
     
+    var unreadCount: Int{
+        mails.filter{$0.isRead == false}.count
+    }
+    
+    var draftCount: Int{
+        draftMail.count
+    }
+    
     var body: some View {
+        
         NavigationStack {
             ZStack(alignment: .topLeading) {
                 VStack(alignment: .leading) {
@@ -134,9 +143,9 @@ struct FirstScreenView: View {
                 }
                 //sidebar logic
                 if isShowingSidebar {
-                    ModularSidebarView(isVisible: $isShowingSidebar, sentMail: $sentMail, draftMail: $draftMail)
+                    ModularSidebarView(unreadCount: unreadCount, draftCount: draftCount, isVisible: $isShowingSidebar, sentMail: $sentMail, draftMail: $draftMail)
                         .transition(.move(edge: .leading))
-                        .zIndex(1) // Always on top
+                        .zIndex(1)
                         .ignoresSafeArea(edges: .bottom)
                 }
             }

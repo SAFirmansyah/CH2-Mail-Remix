@@ -22,13 +22,12 @@ struct WriteMsg: View {
             recipient: "", content: "", ccbc: "", isRead: false
         )
     
-    // Custom init to handle both "New" and "Edit Draft"
         init(sentMail: Binding<[Mail]>, draftMail: Binding<[Mail]>, editingDraft: Mail? = nil, index: Int? = nil) {
             self._sentMail = sentMail
             self._draftMail = draftMail
             self.editingIndex = index
             
-            // If a draft is passed, use it. Otherwise, create a blank one.
+
             if let draft = editingDraft {
                 _mailw = State(initialValue: draft)
             } else {
