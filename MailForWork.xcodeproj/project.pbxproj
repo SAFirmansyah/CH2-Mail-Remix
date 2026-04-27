@@ -24,25 +24,25 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		7296EFBB2F82999600C15907 /* MailAppRemix.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MailAppRemix.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		7296EFCA2F82999700C15907 /* MailAppRemixTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MailAppRemixTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		7296EFD42F82999700C15907 /* MailAppRemixUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MailAppRemixUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7296EFBB2F82999600C15907 /* MailForWork.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MailForWork.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7296EFCA2F82999700C15907 /* MailForWorkTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MailForWorkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7296EFD42F82999700C15907 /* MailForWorkUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MailForWorkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		7296EFBD2F82999600C15907 /* MailAppRemix */ = {
+		7296EFBD2F82999600C15907 /* MailForWork */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = MailAppRemix;
+			path = MailForWork;
 			sourceTree = "<group>";
 		};
-		7296EFCD2F82999700C15907 /* MailAppRemixTests */ = {
+		7296EFCD2F82999700C15907 /* MailForWorkTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = MailAppRemixTests;
+			path = MailForWorkTests;
 			sourceTree = "<group>";
 		};
-		7296EFD72F82999700C15907 /* MailAppRemixUITests */ = {
+		7296EFD72F82999700C15907 /* MailForWorkUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = MailAppRemixUITests;
+			path = MailForWorkUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -75,9 +75,9 @@
 		7296EFB22F82999600C15907 = {
 			isa = PBXGroup;
 			children = (
-				7296EFBD2F82999600C15907 /* MailAppRemix */,
-				7296EFCD2F82999700C15907 /* MailAppRemixTests */,
-				7296EFD72F82999700C15907 /* MailAppRemixUITests */,
+				7296EFBD2F82999600C15907 /* MailForWork */,
+				7296EFCD2F82999700C15907 /* MailForWorkTests */,
+				7296EFD72F82999700C15907 /* MailForWorkUITests */,
 				7296EFBC2F82999600C15907 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -85,9 +85,9 @@
 		7296EFBC2F82999600C15907 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				7296EFBB2F82999600C15907 /* MailAppRemix.app */,
-				7296EFCA2F82999700C15907 /* MailAppRemixTests.xctest */,
-				7296EFD42F82999700C15907 /* MailAppRemixUITests.xctest */,
+				7296EFBB2F82999600C15907 /* MailForWork.app */,
+				7296EFCA2F82999700C15907 /* MailForWorkTests.xctest */,
+				7296EFD42F82999700C15907 /* MailForWorkUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -95,9 +95,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		7296EFBA2F82999600C15907 /* MailAppRemix */ = {
+		7296EFBA2F82999600C15907 /* MailForWork */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 7296EFDE2F82999700C15907 /* Build configuration list for PBXNativeTarget "MailAppRemix" */;
+			buildConfigurationList = 7296EFDE2F82999700C15907 /* Build configuration list for PBXNativeTarget "MailForWork" */;
 			buildPhases = (
 				7296EFB72F82999600C15907 /* Sources */,
 				7296EFB82F82999600C15907 /* Frameworks */,
@@ -108,18 +108,18 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				7296EFBD2F82999600C15907 /* MailAppRemix */,
+				7296EFBD2F82999600C15907 /* MailForWork */,
 			);
-			name = MailAppRemix;
+			name = MailForWork;
 			packageProductDependencies = (
 			);
 			productName = MailAppRemix;
-			productReference = 7296EFBB2F82999600C15907 /* MailAppRemix.app */;
+			productReference = 7296EFBB2F82999600C15907 /* MailForWork.app */;
 			productType = "com.apple.product-type.application";
 		};
-		7296EFC92F82999700C15907 /* MailAppRemixTests */ = {
+		7296EFC92F82999700C15907 /* MailForWorkTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 7296EFE12F82999700C15907 /* Build configuration list for PBXNativeTarget "MailAppRemixTests" */;
+			buildConfigurationList = 7296EFE12F82999700C15907 /* Build configuration list for PBXNativeTarget "MailForWorkTests" */;
 			buildPhases = (
 				7296EFC62F82999700C15907 /* Sources */,
 				7296EFC72F82999700C15907 /* Frameworks */,
@@ -131,18 +131,18 @@
 				7296EFCC2F82999700C15907 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				7296EFCD2F82999700C15907 /* MailAppRemixTests */,
+				7296EFCD2F82999700C15907 /* MailForWorkTests */,
 			);
-			name = MailAppRemixTests;
+			name = MailForWorkTests;
 			packageProductDependencies = (
 			);
 			productName = MailAppRemixTests;
-			productReference = 7296EFCA2F82999700C15907 /* MailAppRemixTests.xctest */;
+			productReference = 7296EFCA2F82999700C15907 /* MailForWorkTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		7296EFD32F82999700C15907 /* MailAppRemixUITests */ = {
+		7296EFD32F82999700C15907 /* MailForWorkUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 7296EFE42F82999700C15907 /* Build configuration list for PBXNativeTarget "MailAppRemixUITests" */;
+			buildConfigurationList = 7296EFE42F82999700C15907 /* Build configuration list for PBXNativeTarget "MailForWorkUITests" */;
 			buildPhases = (
 				7296EFD02F82999700C15907 /* Sources */,
 				7296EFD12F82999700C15907 /* Frameworks */,
@@ -154,13 +154,13 @@
 				7296EFD62F82999700C15907 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				7296EFD72F82999700C15907 /* MailAppRemixUITests */,
+				7296EFD72F82999700C15907 /* MailForWorkUITests */,
 			);
-			name = MailAppRemixUITests;
+			name = MailForWorkUITests;
 			packageProductDependencies = (
 			);
 			productName = MailAppRemixUITests;
-			productReference = 7296EFD42F82999700C15907 /* MailAppRemixUITests.xctest */;
+			productReference = 7296EFD42F82999700C15907 /* MailForWorkUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -186,7 +186,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 7296EFB62F82999600C15907 /* Build configuration list for PBXProject "MailAppRemix" */;
+			buildConfigurationList = 7296EFB62F82999600C15907 /* Build configuration list for PBXProject "MailForWork" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -200,9 +200,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				7296EFBA2F82999600C15907 /* MailAppRemix */,
-				7296EFC92F82999700C15907 /* MailAppRemixTests */,
-				7296EFD32F82999700C15907 /* MailAppRemixUITests */,
+				7296EFBA2F82999600C15907 /* MailForWork */,
+				7296EFC92F82999700C15907 /* MailForWorkTests */,
+				7296EFD32F82999700C15907 /* MailForWorkUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -258,12 +258,12 @@
 /* Begin PBXTargetDependency section */
 		7296EFCC2F82999700C15907 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 7296EFBA2F82999600C15907 /* MailAppRemix */;
+			target = 7296EFBA2F82999600C15907 /* MailForWork */;
 			targetProxy = 7296EFCB2F82999700C15907 /* PBXContainerItemProxy */;
 		};
 		7296EFD62F82999700C15907 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 7296EFBA2F82999600C15907 /* MailAppRemix */;
+			target = 7296EFBA2F82999600C15907 /* MailForWork */;
 			targetProxy = 7296EFD52F82999700C15907 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -474,7 +474,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MailAppRemix.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MailAppRemix";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MailForWork.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MailForWork";
 			};
 			name = Debug;
 		};
@@ -496,7 +496,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MailAppRemix.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MailAppRemix";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MailForWork.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MailForWork";
 			};
 			name = Release;
 		};
@@ -543,7 +543,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		7296EFB62F82999600C15907 /* Build configuration list for PBXProject "MailAppRemix" */ = {
+		7296EFB62F82999600C15907 /* Build configuration list for PBXProject "MailForWork" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				7296EFDC2F82999700C15907 /* Debug */,
@@ -552,7 +552,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		7296EFDE2F82999700C15907 /* Build configuration list for PBXNativeTarget "MailAppRemix" */ = {
+		7296EFDE2F82999700C15907 /* Build configuration list for PBXNativeTarget "MailForWork" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				7296EFDF2F82999700C15907 /* Debug */,
@@ -561,7 +561,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		7296EFE12F82999700C15907 /* Build configuration list for PBXNativeTarget "MailAppRemixTests" */ = {
+		7296EFE12F82999700C15907 /* Build configuration list for PBXNativeTarget "MailForWorkTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				7296EFE22F82999700C15907 /* Debug */,
@@ -570,7 +570,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		7296EFE42F82999700C15907 /* Build configuration list for PBXNativeTarget "MailAppRemixUITests" */ = {
+		7296EFE42F82999700C15907 /* Build configuration list for PBXNativeTarget "MailForWorkUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				7296EFE52F82999700C15907 /* Debug */,

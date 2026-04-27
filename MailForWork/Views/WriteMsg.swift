@@ -38,6 +38,8 @@ struct WriteMsg: View {
             }
         }
     
+
+    
     var body: some View {
         Form {
             Section (){

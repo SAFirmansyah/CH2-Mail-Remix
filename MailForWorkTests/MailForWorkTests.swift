@@ -6,9 +6,9 @@
 //
 
 import Testing
-@testable import MailAppRemix
+@testable import MailForWork
 
-struct MailAppRemixTests {
+struct MailForWorkTests {
 
     @Test func example() async throws {
         // Write your test here and use APIs like `#expect(...)` to check expected conditions.

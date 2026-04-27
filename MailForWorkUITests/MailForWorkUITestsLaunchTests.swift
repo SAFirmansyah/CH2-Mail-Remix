@@ -7,7 +7,7 @@
 
 import XCTest
 
-final class MailAppRemixUITestsLaunchTests: XCTestCase {
+final class MailForWorkUITestsLaunchTests: XCTestCase {
 
     override class var runsForEachTargetApplicationUIConfiguration: Bool {
         true

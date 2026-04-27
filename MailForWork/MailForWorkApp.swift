@@ -9,7 +9,7 @@ import SwiftUI
 import SwiftData
 
 @main
-struct MailAppRemixApp: App {
+struct MailForWorkApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Item.self,
@@ -25,7 +25,7 @@ struct MailAppRemixApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            FirstScreenView()
         }
         .modelContainer(sharedModelContainer)
     }
