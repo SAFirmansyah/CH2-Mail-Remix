@@ -1,14 +1,14 @@
-# MailAppRemix 💌
+# MailForWork 🧑🏼‍💼
 
 > A playful SwiftUI remix of the Mail app, built as a lightweight prototype for browsing inbox priorities, reading messages, composing new mail, and sliding through mailbox sections with a custom sidebar.
 
-**It is not trying to be a full email client. It is trying to feel like one.**
+**Still improving, feel free to give us some feedbacks.**
 
 ---
 
 ## 📖 Overview
 
-MailAppRemix is an iOS-style mail interface created with SwiftUI. The app focuses on a clean inbox experience where messages are grouped by urgency using reply deadlines like Today, Tomorrow, and up to 5 Days. 
+MailForWork is an iOS-style mail interface created with SwiftUI. The app focuses on a clean inbox experience where messages are grouped by urgency using reply deadlines like Today, Tomorrow, and up to Later. 
 
 Instead of drowning in endless messages, this prototype highlights what needs attention first.
 
@@ -65,7 +65,7 @@ The Sent screen displays messages created from the compose flow inside the activ
 
 * `FirstScreenView.swift`: Main inbox interface and navigation entry point.
 * `Mail.swift`: Core mail data model with computed helpers and category logic.
-* `TimeCategories.swift`: Horizontal urgency filter UI.
+* `Categories.swift`: Horizontal urgency filter UI.
 * `Sidebar.swift`: Slide-in modular mailbox navigation.
 * `WriteMsg.swift`: Compose message form.
 * `SentMsg.swift`: Sent mailbox screen.
@@ -96,7 +96,7 @@ This project currently works best as a UI/UX prototype.
 
 ## 🎉 Why It’s Fun
 
-Because a mailbox app does not need to feel boring! MailAppRemix adds urgency-based browsing, playful sidebar behavior, a simple compose-and-send loop, and a prototype feel that is easy to extend. It is part productivity tool, part interface experiment.
+Because a mailbox app does not need to feel boring! MailForWork adds urgency-based browsing, playful sidebar behavior, a simple compose-and-send loop, and a prototype feel that is easy to extend. It is part productivity tool, part interface experiment.
 
 ---
 
@@ -109,7 +109,7 @@ Because a mailbox app does not need to feel boring! MailAppRemix adds urgency-ba
 
 ## 👥 Authors
 
-Built as a collaborative SwiftUI project by the **MailAppRemix team** (Belva, Hans, and Satria).
+Built as a collaborative SwiftUI project by the **MailForWork team** (Belva, Hans, and Satria).
 
 ## 📄 License
 
